@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Examenoverzicht januari 2027</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#5d6676; --line:#e3e6ec;
+    --accent:#2f5bd3; --green:#1f8a4c; --orange:#c77700; --red:#c2392f;
+    --greenbg:#e6f4ec; --orangebg:#fdf1de; --redbg:#fbe7e5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+  .wrap{max-width:880px;margin:0 auto;padding:24px 16px 60px}
+  header h1{margin:0 0 4px;font-size:1.6rem}
+  header p{margin:0;color:var(--muted);font-size:.92rem}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 8px}
+  .bar button{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:8px;
+              cursor:pointer;font-size:.88rem;color:var(--ink)}
+  .bar button:hover{border-color:var(--accent);color:var(--accent)}
+  .legend{font-size:.85rem;color:var(--muted);margin-bottom:18px}
+  .tag{display:inline-block;font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .easy{background:var(--greenbg);color:var(--green)}
+  .mid{background:var(--orangebg);color:var(--orange)}
+  .hard{background:var(--redbg);color:var(--red)}
+  .unsure{background:#eef0f4;color:var(--muted)}
+
+  /* overzichtstabel */
+  .tablewrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:22px}
+  table{border-collapse:collapse;width:100%;font-size:.88rem}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#f0f2f6;font-weight:600;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td a{color:var(--accent);text-decoration:none;font-weight:600}
+
+  /* vakken */
+  details.vak{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+  details.vak>summary{list-style:none;cursor:pointer;padding:14px 16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  details.vak>summary::-webkit-details-marker{display:none}
+  details.vak>summary .title{font-weight:700;font-size:1.08rem}
+  details.vak>summary .one{flex-basis:100%;color:var(--muted);font-size:.9rem;margin-top:2px}
+  details.vak>summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+  details.vak[open]>summary::before{transform:rotate(90deg)}
+  .body{padding:0 16px 14px}
+  .key{background:#f0f4ff;border-left:4px solid var(--accent);padding:10px 12px;border-radius:6px;margin:0 0 10px;font-size:.93rem}
+  details.sub{border-top:1px solid var(--line)}
+  details.sub>summary{cursor:pointer;padding:9px 0;font-weight:600;font-size:.95rem;list-style:none}
+  details.sub>summary::-webkit-details-marker{display:none}
+  details.sub>summary::before{content:"+ ";color:var(--accent);font-weight:700}
+  details.sub[open]>summary::before{content:"– "}
+  details.sub ul{margin:0 0 10px;padding-left:20px}
+  details.sub li{margin:3px 0;font-size:.92rem}
+  code{background:#eef0f4;padding:1px 5px;border-radius:4px;font-size:.85em}
+  pre{background:#1d2330;color:#e8ecf3;padding:10px 12px;border-radius:8px;overflow-x:auto;font-size:.8rem;line-height:1.45;margin:4px 0 10px}
+  a{color:var(--accent)}
+  .q{color:var(--muted);font-size:.82rem}
+  footer{margin-top:28px;font-size:.8rem;color:var(--muted)}
+
+  details.files{background:#f7f9fc;border:1px solid var(--line);border-radius:8px;padding:0 12px;margin:4px 0 8px}
+  details.files>summary{color:var(--accent)}
+  a.file{font-weight:600;text-decoration:none}
+  a.file:hover{text-decoration:underline}
+  .ext{font-size:.68rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px;margin-left:2px}
+  .note{background:#fff8e6;border:1px solid #f0dcaa;border-radius:8px;padding:8px 12px;font-size:.85rem;margin-bottom:14px}
+  @media print{.bar{display:none} details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Examenoverzicht januari 2027</h1>
+  <p>1e jaar TI, AP Hogeschool · uit de Discord-kanalen (april 2025 tot 3 december 2026) · gemaakt op 3 december 2026</p>
+</header>
+
+<div class="bar">
+  <button onclick="toggleAll(true)">Alles uitklappen</button>
+  <button onclick="toggleAll(false)">Alles inklappen</button>
+</div>
+<p class="legend">
+  Moeilijkheid volgens studenten:
+  <span class="tag easy">makkelijk</span> <span class="tag mid">gemiddeld</span> <span class="tag hard">moeilijk</span>
+  · <span class="q">(?)</span> = onzeker of alleen gehoord van studenten. Regels kunnen per jaar veranderen: check altijd toets.ap.be.
+</p>
+
+<p class="note"><b>Bestanden openen:</b> deze pagina staat in je map <code>examens</code>, dus de links werken alleen als je haar daar opent. PDF's, afbeeldingen en tekstbestanden openen in je browser. Word, zip, <code>.pka</code> (Packet Tracer), <code>.ms14</code> (MultiSim), <code>.sql</code> en <code>.drawio</code> worden gedownload of geopend in het juiste programma.</p>
+<!-- OVERZICHT -->
+<div class="tablewrap">
+<table>
+  <tr><th>Vak</th><th>Examen</th><th>Punten</th><th>Hulpmiddelen</th></tr>
+  <tr><td><a href="#bp">Business Processes</a></td><td>Meerkeuze + 3 open vragen</td><td>Opdracht ±15% (?) + examen</td><td>Niet bekend</td></tr>
+  <tr><td><a href="#dn">Data Networks</a></td><td>Theorie 1u + Packet Tracer 2u</td><td>±50% van de theorie is subnetten</td><td>Gesloten boek</td></tr>
+  <tr><td><a href="#db">Databases</a></td><td>3u: SQL + normalisatie/ERD</td><td>SQL 12/20, analyse 8/20</td><td>Slides, Workbench, draw.io</td></tr>
+  <tr><td><a href="#df">Digital Fundamentals</a></td><td>Theorie 2u + schakelingen 2u</td><td>20% tussentijds, 40% theorie, 40% praktijk</td><td>Open boek (digitaal)</td></tr>
+  <tr><td><a href="#lx">Linux</a></td><td>Theorie 1u + 3 scripts 2u</td><td>20% tussentijds, 15% theorie, 65% praktijk</td><td>Alleen PDF met labo-slides</td></tr>
+  <tr><td><a href="#ps">Professional Skills</a></td><td>Meerkeuze + schrijfvragen</td><td>Pitch 15% + presentatie + examen</td><td>Geen</td></tr>
+  <tr><td><a href="#pp">Programming Principles</a></td><td>Theorie 1u + 3 C#-oefeningen 2u</td><td>15% toets, 15% theorie, 70% praktijk</td><td>PDF van de cursus</td></tr>
+  <tr><td><a href="#wt">Web Technology</a></td><td>2u: website namaken in CSS/JS</td><td>Tussentijds 15% + examen</td><td>Alleen PDF met alle lessen</td></tr>
+</table>
+</div>
+
+<!-- ALGEMEEN -->
+<details class="vak" id="alg">
+  <summary><span class="title">Algemeen</span>
+    <span class="one">Rooster, ziek zijn, inzage, tolereren</span></summary>
+  <div class="body">
+    <ul>
+      <li>Examens: 2e week na het kerstverlof. Het rooster komt in december (op 2/12 nog niet online).</li>
+      <li><b>Examon</b> moet op je laptop staan (Windows). Het neemt je scherm op. Zet alle AI uit (Copilot enz.). Wat niet toegelaten is, is verboden.</li>
+      <li>Vragen over de inhoud worden tijdens het examen niet beantwoord.</li>
+      <li><b>Ziek?</b> Meld je vóór 9u afwezig via iBamaflex en lever binnen 2 dagen een attest in. <a href="https://student.ap.be/afwezig-op-een-examen">Info</a></li>
+      <li><b>Inzage</b> eind januari op de campus: ga als je punt raar lijkt (telfouten gebeuren).</li>
+      <li><b>Tolereren</b>: een 8 of 9 kan. Max. 6 studiepunten per trajectschijf in ons departement <span class="q">(?)</span>. Zie het OER in #offtopic.</li>
+      <li>Oude examens of oplossingen openen tijdens een examen kan als fraude tellen.</li>
+    </ul>
+    <details class="sub files" open><summary>Bestanden openen</summary><ul><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20Algemeen%20-%20parl%C3%A9%20%5B1317789771489083399%5D.html_Files/Examenrooster_januari_PBA_EAIT_versie_17-1-f005bd02ba3d6fc1.xlsx" target="_blank">Examenrooster januari 2026</a> <span class="ext">XLSX</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20Algemeen%20-%20offtopic%20%5B1317789771489083401%5D.html_Files/OER_25-26_Dep-29.08.2025-7f25757b7a7c4c79.pdf" target="_blank">Onderwijs- en examenreglement 2025-26 (tolereren: p. 61)</a> <span class="ext">PDF</span></li></ul></details>
+
+  </div>
+</details>
+
+<!-- BUSINESS PROCESSES -->
+<details class="vak" id="bp">
+  <summary><span class="title">Business Processes</span><span class="tag easy">makkelijk</span>
+    <span class="one">Leer de samenvatting van Lukas en oefen met casussen.</span></summary>
+  <div class="body">
+    <p class="key">Ouderejaars noemen dit het makkelijkste vak. Let op: <b>je opdrachten (GreenRide-canvassen) vormen de basis voor een deel van de examenvragen</b> (officiële mededeling).</p>
+    <details class="sub files" open><summary>Bestanden openen</summary><ul><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/samenvatting_Business_processes-df4580dd590a9202.pdf" target="_blank">Samenvatting Lukas</a> <span class="ext">PDF</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/samenvatting-9bb9a888a40247cb.docx" target="_blank">Word-versie</a> <span class="ext">DOCX</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/Business_Processes_Samenvatting-6926dae87f6b2bd4.docx" target="_blank">Oudere samenvatting (Raja, met IT Governance)</a> <span class="ext">DOCX</span></li><li>Screenshots toetsvragen (2025, antwoorden niet gecontroleerd): <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/bupro-5b08ac288b99cfd3.webp" target="_blank">1</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/bus-57785897524a4a5c.webp" target="_blank">2</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/busss-40f90bae9944679f.webp" target="_blank">3</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/business-80fa8abbe6001813.webp" target="_blank">4</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/bizz-40d40888e89b32b4.webp" target="_blank">5</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/6-0c3671672914044d.webp" target="_blank">6</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20business-processes%20%5B1361745070771929238%5D.html_Files/7-dc536851b613d863.webp" target="_blank">7</a></li></ul></details>
+
+
+    <details class="sub" open><summary>Wat komt er vaak?</summary><ul>
+      <li>Open vragen: formule van Camp, jaarrekening, 4 P's met voorbeelden, EOQ uitleggen.</li>
+      <li>Casus (bv. bedrijf "TechTrend"): geef de 3 bedrijfsprocessen met telkens 2 voorbeelden uit de tekst.</li>
+      <li>Meerkeuze: waar staat CAO voor, MRP → MRP II → ERP, onderneming/bedrijf/organisatie, IIoT (gastcollege), database vs. datawarehouse vs. datalake, bedrijfskolom in volgorde, ETL.</li>
+      <li>De drie delen van logistiek, vacatures invullen (intern eerst), HR-uitdagingen, CRM.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Leermateriaal</summary><ul>
+      <li><b>Samenvatting van Lukas</b> (PDF, 20 p.): HR, Marketing &amp; Sales, Finance, Logistiek, BI. Lees ze een paar keer.</li>
+      <li>Quizlet: <a href="https://quizlet.com/be/1129238683/business-processes-h1-5-belangrijkste-termen-flash-cards/?i=2x1l18&x=1jqt">H1–H5 belangrijkste termen</a></li>
+      <li>Podcasts per hoofdstuk (±15 min): <a href="https://drive.google.com/drive/folders/1VkfXlk1jbGRJWX-3--NUCqeijyyfM9hx?usp=sharing">Google Drive</a></li>
+      <li>De oudere samenvatting (Raja) bevat IT Governance: die moet je niet meer kennen.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Tips</summary><ul>
+      <li>Vergeet de inleiding niet: kort, maar met termen die gevraagd worden.</li>
+      <li>Ken afkortingen letterlijk (CAO, CRM, ETL, EOQ, ERP, IIoT).</li>
+      <li>Gastcolleges kunnen gevraagd worden.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Semesteropdracht</summary><ul>
+      <li>Deadline <b>11 december 2026</b>. Deel 1 in duo (bedrijf interviewen), deel 2 mag alleen.</li>
+      <li>Elk bedrijf mag. Stel ook eigen vragen, neem audio op en maak een foto als bewijs.</li>
+    </ul></details>
+  </div>
+</details>
+
+<!-- DATA NETWORKS -->
+<details class="vak" id="dn">
+  <summary><span class="title">Data Networks</span><span class="tag mid">gemiddeld</span>
+    <span class="one">Kun je subnetten, dan heb je al ongeveer de helft.</span></summary>
+  <div class="body">
+    <p class="key">In januari 2026 was de praktijk <b>bijna exact het voorbeeldexamen</b> (alleen andere wachtwoorden en DNS-suffix). Maak <code>voorbeeldexamen_reset-v2.pka</code> tot je het vlot kunt.</p>
+    <details class="sub files" open><summary>Bestanden openen</summary><ul><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/samenvatting_theorie-887ad24bec478306.pdf" target="_blank">Samenvatting theorie Lukas</a> <span class="ext">PDF</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/samenvatting_theorie-b3ade441c722f484.docx" target="_blank">Word-versie</a> <span class="ext">DOCX</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/voorbeeldexamen_reset-v2-fb3efa6e9e72b7df.pka" target="_blank">Voorbeeldexamen praktijk (leeg) ⭐</a> <span class="ext">PKA</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/voorbeeldexamen_opgelost-v2-43922f6df0d5b37c.pka" target="_blank">Voorbeeldexamen opgelost (Lukas)</a> <span class="ext">PKA</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/Vaardigheidstoets_2425_-_Examen_09-01-2025-8165d2ab782b651f.pka" target="_blank">Praktijkexamen januari 2025</a> <span class="ext">PKA</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/Data_Networks_Commandos_1-2ca6f5629971ba10.docx" target="_blank">Lijst Cisco-commando's</a> <span class="ext">DOCX</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/Data_Networks_-_Samenvatting_23-24-4c91497a23371fbb.docx" target="_blank">Oudere samenvatting 23-24</a> <span class="ext">DOCX</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/Data_Networks_Theorie_Samenvatting-2d13b0ba49131d1e.docx" target="_blank">Oudere theoriesamenvatting</a> <span class="ext">DOCX</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/image-6ce54a2b059d555b.png" target="_blank">Toetsafspraken (herexamen 2025)</a> <span class="ext">PNG</span></li><li>Screenshots oud examen (misschien verouderd): <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/image-d3b89550e18d6c4f.png" target="_blank">1</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/image-1-cf77d0105504dab6.png" target="_blank">2</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/unknown-b856b54f0cbbc366.png" target="_blank">3</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/unknown-1-913735e512a20c15.png" target="_blank">4</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/unknown-2-27a6707abe16d21f.png" target="_blank">5</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/unknown-3-6613f1d2ed8fe7ff.png" target="_blank">6</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/unknown-4-222d20a50498ef91.png" target="_blank">7</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20data-networks%20%5B1361744961690796312%5D.html_Files/unknown-5-41c8929c2ce37542.png" target="_blank">8</a></li></ul></details>
+
+
+    <details class="sub" open><summary>Hoe ziet het examen eruit?</summary><ul>
+      <li><b>Theorie (1u):</b> lange meerkeuzevragen, subnetten invullen (netwerkadres, masker, eerste/laatste adres, broadcast), Wireshark-screenshots aflezen, MAC-tabel van een switch lezen.</li>
+      <li><b>Praktijk (2u, Packet Tracer):</b> het netwerk staat al klaar. Jij berekent VLSM en stelt IP's, hostnames, banner, wachtwoorden en SSH in.</li>
+      <li>Gesloten boek. Alleen de rekenmachine van je OS en een blanco Word-document van toets.ap.be.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Leermateriaal</summary><ul>
+      <li><b>Samenvatting van Lukas</b> (25 p.). Prioriteit: H5, H6 (vooral vanaf 6.9), H7, 1.3 en 1.5. H2 is Cisco en kun je voor de theorie overslaan.</li>
+      <li>Quizlet: <a href="https://quizlet.com/be/1129243399/data-networks-h1-7-flash-cards/?i=2x1l18&x=1jqt">H1–H7</a></li>
+      <li>Subnetten: <a href="https://www.youtube.com/watch?v=nFYilGQ-p-8">Subnetting Made Simple (YouTube)</a></li>
+      <li>Bestanden: <code>voorbeeldexamen_reset-v2.pka</code>, <code>voorbeeldexamen_opgelost-v2.pka</code>, <code>Vaardigheidstoets_2425_-_Examen_09-01-2025.pka</code>.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Theorie die je moet kennen</summary><ul>
+      <li>MAC-adressen, CSMA/CD (Ethernet) vs. CSMA/CA (wifi), ARP.</li>
+      <li>Host forwarding decision met AND-ing (zit het niet in je subnet, dan naar de default gateway).</li>
+      <li>OSI- en TCP/IP-model, TCP vs. UDP, topologieën, publieke vs. private IP's.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Cisco-commando's (vanbuiten kennen)</summary>
+<pre>enable / configure terminal
+hostname S1
+line console 0 → password cisco → login
+enable secret class          (← "class" wordt je wachtwoord!)
+service password-encryption
+banner motd "..."
+interface vlan 1 → ip address 172.16.0.62 255.255.255.192 → no shutdown
+ip default-gateway 172.16.0.1
+no ip domain-lookup          (geen lange wachttijd bij typfouten)
+
+SSH:
+ip domain-name ap.be
+username admin password cisco123
+crypto key generate rsa      → 1024
+line vty 0 15 → login local → transport input ssh
+
+copy running-config startup-config</pre></details>
+
+    <details class="sub"><summary>Tips</summary><ul>
+      <li>Doe op de theorie <b>eerst de subnetvragen</b>: gratis punten, en je komt vaak tijd tekort.</li>
+      <li>Packet Tracer waarschuwt niet als je tijd op is. Upload op tijd en sla vaak op.</li>
+      <li>Op de theorie schrijf je commando's voluit, in de praktijk mag je afkorten (<code>gi0/0</code>).</li>
+      <li>Jezelf buitengesloten? <code>reload</code> (je verliest wat niet opgeslagen is).</li>
+    </ul></details>
+  </div>
+</details>
+
+<!-- DATABASES -->
+<details class="vak" id="db">
+  <summary><span class="title">Databases</span><span class="tag mid">gemiddeld</span>
+    <span class="one">Elk jaar dezelfde opbouw: maak de oude examens.</span></summary>
+  <div class="body">
+    <p class="key">3 uur op je eigen laptop: <b>SQL in MySQL Workbench (12/20)</b> + <b>normalisatie en ERD in draw.io (8/20)</b>. Geen losse theorievragen.</p>
+    <details class="sub files" open><summary>Bestanden openen</summary><ul><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20databases%20%5B1361744887653072998%5D.html_Files/DB_24-25_ZT1_RE_D1-f002a9e34176316e.pdf" target="_blank">Examen januari 2025</a> <span class="ext">PDF</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20databases%20%5B1361744887653072998%5D.html_Files/DB_25-26_ZT2_RE_D1-21cbdb0454926937.pdf" target="_blank">Herexamen augustus 2026</a> <span class="ext">PDF</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20databases%20%5B1361744887653072998%5D.html_Files/Database_1-a49d06d0f78cfe9f.zip" target="_blank">Examens 2021–2024 (zip)</a> <span class="ext">ZIP</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20databases%20%5B1361744887653072998%5D.html_Files/OefenexamenSQL2022-efc06dd2526eab33.sql" target="_blank">Oplossing SQL oefenexamen 2022 (student)</a> <span class="ext">SQL</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20databases%20%5B1361744887653072998%5D.html_Files/vraag7Y22-a50959044e14e241.drawio" target="_blank">Normalisatie vraag 7 van 2022 (student, bevat fouten)</a> <span class="ext">DRAWIO</span></li></ul></details>
+
+
+    <details class="sub" open><summary>Vaste opbouw van het examen</summary><ul>
+      <li>V1 (1p): database aanmaken die elke taal aankan (<code>utf8mb4</code>) en die herhaald kan draaien (<code>IF NOT EXISTS</code>).</li>
+      <li>V2 (2p): tabellen met juiste datatypes, PK, AUTO_INCREMENT, NOT NULL, DEFAULT, UNIQUE, FK.</li>
+      <li>V3–V7: SELECT-vragen op Tennis en Gamemania (CASE, GROUP BY, MIN/MAX, joins, datums, tekst) + een UPDATE/ALTER.</li>
+      <li>Normalisatie t.e.m. 3NF (4p) · stukje ERD aanvullen (1p) · ERD in Crow's foot (3p).</li>
+    </ul></details>
+
+    <details class="sub"><summary>Oude examens</summary><ul>
+      <li><code>DB_24-25_ZT1</code> (januari 2025) en <code>DB_25-26_ZT2</code> (augustus 2026).</li>
+      <li><code>Database_1.zip</code>: examens van 2021–2024.</li>
+      <li><code>OefenexamenSQL2022.sql</code>: studentenoplossing (niet nagekeken).</li>
+      <li>Het oefenexamen van 2022 is veel moeilijker dan dat van 2024 (2,5 uur tegenover 30 min).</li>
+    </ul></details>
+
+    <details class="sub"><summary>Normalisatie in het kort</summary><ul>
+      <li><b>1NF:</b> procesgegevens eruit (bv. "aantal adressen"), alleen atomaire gegevens.</li>
+      <li><b>2NF:</b> bij een samengestelde PK: hangt iets maar van een deel van de sleutel af? Dan apart.</li>
+      <li><b>3NF:</b> hangt iets af van een ander niet-sleutelveld? Dan apart.</li>
+      <li>Veel-op-veel in een ERD: altijd een tussenentiteit.</li>
+      <li>Niet te kennen: overige normaalvormen (deel 11).</li>
+    </ul></details>
+
+    <details class="sub"><summary>Tips voor examendag</summary><ul>
+      <li>Verwijder vooraf alle databases behalve <code>sys</code> en installeer Tennis en Gamemania opnieuw.</li>
+      <li>Zet <code>-- Vraag X</code> boven elk antwoord en hernoem de draw.io-pagina's naar "Vraag 8", …</li>
+      <li>Doe test-SELECTs in een aparte tab. Sla elke 5 minuten op.</li>
+      <li>UPDATE werkt niet door safe mode? Zet de PK in je WHERE of gebruik <code>SET SQL_SAFE_UPDATES = 0;</code></li>
+      <li>Leer query's niet vanbuiten: het examen gebruikt andere vragen dan de oefeningen.</li>
+    </ul></details>
+  </div>
+</details>
+
+<!-- DIGITAL FUNDAMENTALS -->
+<details class="vak" id="df">
+  <summary><span class="title">Digital Fundamentals</span><span class="tag mid">gemiddeld</span>
+    <span class="one">Karnaugh + talstelsels + schakelingen bouwen. Grootste vijand: tijd.</span></summary>
+  <div class="body">
+    <p class="key">Let op: dit jaar werk je met <b>Logisim-evolution</b>, niet meer met MultiSim zoals vorig jaar. Open boek: eigen bestanden, digitale notities en Digitap mogen.</p>
+    <details class="sub files" open><summary>Bestanden openen</summary><ul><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/samenvatting_digital_fundamentals-5527cc86db034738.pdf" target="_blank">Samenvatting Lukas</a> <span class="ext">PDF</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/samenvatting-224d11cfc3ec49d8.docx" target="_blank">Word-versie</a> <span class="ext">DOCX</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/image-c9fed6e61c4fb82d.png" target="_blank">Puntenverdeling uit de studiewijzer</a> <span class="ext">PNG</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/RFiles-255648c9891439f7.zip" target="_blank">Bouwstenen vorig jaar (adders, multipliers, BCD, MUX)</a> <span class="ext">ZIP</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/4-bit_adder-94c0bd9b72de7933.ms14" target="_blank">4-bit opteller</a> <span class="ext">MS14</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/4-bit_subtractor-1ed6997e79f5f766.ms14" target="_blank">4-bit aftrekker</a> <span class="ext">MS14</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/Labo7_4bits_mult-5109acea08914629.ms14" target="_blank">4-bit vermenigvuldiger</a> <span class="ext">MS14</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/halfSubtractor-876245118a868e6f.ms14" target="_blank">Half subtractor</a> <span class="ext">MS14</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/fullSubtractor-a46e61331ff85845.ms14" target="_blank">Full subtractor</a> <span class="ext">MS14</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20digital-fundamentals%20%5B1361745031748259910%5D.html_Files/opteller-f97fd196ee7cadba.ms14" target="_blank">Opteller</a> <span class="ext">MS14</span></li></ul></details>
+
+
+    <details class="sub" open><summary>Wat moet je kunnen?</summary><ul>
+      <li><b>Karnaugh</b>: groepen zo groot mogelijk, kijk welke variabele constant blijft. Ook booleaanse algebra en De Morgan.</li>
+      <li><b>Talstelsels</b>: binair, hex, BCD, Gray-code (er verandert maar 1 bit), 2's complement.</li>
+      <li><b>Bouwstenen</b>: half/full adder, 4-bit opteller, aftrekker, vermenigvuldiger, MUX/DEMUX, encoder/decoder, comparator, 7-segmentdisplay.</li>
+      <li>Niet te kennen: Quine-McCluskey.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Puntenverdeling theorie (2025-2026)</summary><ul>
+      <li>Logische poorten 30 · talstelsels en telschakelingen 30 · combinatorische schakelingen 25 · vereenvoudigen 15 (op 100).</li>
+      <li>Meerkeuze zonder gokcorrectie.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Leermateriaal</summary><ul>
+      <li><b>Samenvatting van Lukas</b> (15 p.): "als ge da kent hebt ge wel 70%".</li>
+      <li>Karnaugh: video van de docent (na labo 5) of <a href="https://youtu.be/RO5alU6PpSU">deze uitleg op YouTube</a>.</li>
+      <li>Quizlet: <a href="https://quizlet.com/be/1131890521/digital-fundamentals-h0-4-flash-cards/?i=2x1l18&x=1jqt">H0–H4</a></li>
+      <li><code>RFiles.zip</code>: bouwstenen van vorig jaar (adders, multipliers, BCD, MUX) in MultiSim.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Tips</summary><ul>
+      <li>Maak je bouwstenen <b>vooraf</b> (opteller, aftrekker, MUX, converters), dan kun je ze hergebruiken.</li>
+      <li>Aftrekker = alle B-ingangen door een NOT + carry-in op 1.</li>
+      <li>Logic converter alleen om te controleren, niet om schakelingen te laten maken.</li>
+      <li>Weinig tijd? Samenvatting 2x lezen, Karnaugh-video, labo 3, 5 en 6.</li>
+      <li>Let op lay-out en zet je studentennummer op je schema.</li>
+    </ul></details>
+  </div>
+</details>
+
+<!-- LINUX -->
+<details class="vak" id="lx">
+  <summary><span class="title">Linux</span><span class="tag hard">moeilijk</span>
+    <span class="one">Bash-scripts schrijven in je VM. In 2026 viel dit vak het slechtst uit.</span></summary>
+  <div class="body">
+    <p class="key">Theorie (1u, meerkeuze met alles-of-niets) + <b>3 scripts in 2 uur</b> in een Trisquel-VM. Enige hulpmiddel: de PDF met alle labo-slides. Nieuwe lector sinds vorig jaar, dus oudere examens zeggen minder.</p>
+    <details class="sub files" open><summary>Bestanden openen</summary><ul><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/samenvatting-c9285434ce9c1a47.pdf" target="_blank">Samenvatting theorie Lukas</a> <span class="ext">PDF</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/samenvatting-2549ac68987369fa.docx" target="_blank">Word-versie</a> <span class="ext">DOCX</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/linux1esemester-labos-samengevat-891c5c45cd1660b7.pdf" target="_blank">Alle labo-commando's (6 p.)</a> <span class="ext">PDF</span></li><li>Examen januari 2026 (screenshots): <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/Schermafbeelding_2026-01-16_131555-c1031f775aaf427d.png" target="_blank">1</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/Schermafbeelding_2026-01-16_131630-5aae520be7c7f40f.png" target="_blank">2</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/Schermafbeelding_2026-01-16_131711-95ddaee3ba8414bd.png" target="_blank">3</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/Schermafbeelding_2026-01-16_131723-4232ee2c3c163970.png" target="_blank">4</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/message-6715f0ac4425a90e.txt" target="_blank">volledige tekst opdracht 3</a> <span class="ext">TXT</span></li><li>Herexamen augustus 2025: <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/vraag1-9fc0a262879b8d06.png" target="_blank">1</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/vraag2-87cbc7c4cd8f7478.png" target="_blank">2</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/vraag3-391a4116b62ad768.png" target="_blank">3</a></li><li>Herexamen 2024: <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/image-e0477dace670c9fa.png" target="_blank">1</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/image-190713d5c60d0692.png" target="_blank">2</a> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/image-86e43ac525d05263.png" target="_blank">3</a></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/analyse-b2c09e91df08f564.sh" target="_blank">Oplossing tussentijdse 2025 (script)</a> <span class="ext">SH</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/Examen-vraag1-a06d9d84357e96da.txt" target="_blank">Oefenopgave woordzoeker</a> <span class="ext">TXT</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/image-f8252067f53a240b.png" target="_blank">Puntenverdeling</a> <span class="ext">PNG</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/Linux_Theorie_Samenvatting-72ececfd65a194a9.docx" target="_blank">Oudere theoriesamenvatting</a> <span class="ext">DOCX</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/examen_samenvatting_theorie-4fb52288c4f80c85.docx" target="_blank">Examensamenvatting</a> <span class="ext">DOCX</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20linux%20%5B1361744988806844587%5D.html_Files/Samenvatting_Labos-441e6d4a15568f27.docx" target="_blank">Samenvatting labo's</a> <span class="ext">DOCX</span></li></ul></details>
+
+
+    <details class="sub" open><summary>Examen januari 2026</summary><ul>
+      <li><b>Script 1:</b> gebruiker <code>administrator</code> met sudo, mappenstructuur, bestanden, eigenaar/groep, rechten met de cijfermethode (<code>chmod 750</code> …).</li>
+      <li><b>Script 2:</b> vraag een gebruikersnaam, check of die bestaat, toon UID en groepen, vraag "nog een? (j/n)". Moet met een <b>functie</b>.</li>
+      <li><b>Script 3:</b> back-up met versies (daily1 → daily2 → daily3) en <code>rsync</code> over SSH. Vereiste ±30 min SSH-setup vooraf: de moeilijkste opdracht.</li>
+      <li>Herexamen 2025 was gelijkaardig: rechten zetten · keuzemenu met <code>case</code> in een <code>while</code> · pdf's sorteren per kwartaal.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Wat moet je kunnen?</summary><ul>
+      <li>Bash: <code>if … fi</code>, <code>case</code>, <code>for</code> en <code>while</code>, functies, parameters <code>$1</code>, <code>read -p</code>, <code>read -n 1</code> (1 teken), <code>read -s</code> (verborgen).</li>
+      <li>Gebruikers: <code>useradd -m</code>, <code>passwd</code>, <code>usermod -aG sudo</code>, <code>userdel -r</code>, <code>id</code>, <code>chown</code>, <code>chmod</code>.</li>
+      <li>SSH: <code>ssh-keygen</code>, <code>authorized_keys</code> (map 700, bestand 600), <code>scp</code>, <code>rsync</code>. Ook uitleggen hoe public/private keys werken.</li>
+      <li>Theorie: file systems, bootproces, processen, sockets, kernel. Lees ook de kleine tekst op de slides.</li>
+      <li>Apache (labo 11) komt niet in de praktijk.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Leermateriaal</summary><ul>
+      <li><b>Samenvatting van Lukas</b> (23 p.) voor de theorie.</li>
+      <li><code>linux1esemester-labos-samengevat.pdf</code>: alle commando's per labo op 6 pagina's.</li>
+      <li><code>analyse.sh</code> (oplossing tussentijdse 2025) en <code>Examen-vraag1.txt</code> (woordzoeker-script) om mee te oefenen.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Tips</summary><ul>
+      <li>Maak vooraf een nieuwe VM volgens labo 1 (naam en wachtwoord uit de mail) en log al in op toets.ap.be.</li>
+      <li>Volg de opgave letterlijk: elk streepje is één commando. Vraagt het een <code>for</code>, gebruik dan geen <code>while</code> (iemand verloor daar punten mee).</li>
+      <li>Begin met de scripts die je kunt, upload op tijd. Je schrijft in <code>nano</code> (Ctrl+O opslaan, Ctrl+X sluiten).</li>
+      <li>Veelgemaakte fouten: <code>if</code> zonder <code>fi</code>, verkeerde <code>/</code> in een pad, <code>sudo</code> vergeten bij <code>chown</code>.</li>
+    </ul></details>
+  </div>
+</details>
+
+<!-- PROFESSIONAL SKILLS -->
+<details class="vak" id="ps">
+  <summary><span class="title">Professional Skills</span><span class="tag easy">makkelijk</span>
+    <span class="one">Ken de slides en antwoord met eigen inzicht. Info uit #discover-it.</span></summary>
+  <div class="body">
+    <p class="key">Je moet <b>alles</b> kennen: theorielessen, labo's, Discover Day (alleen je eigen traject) en Digitap. Een antwoord dat alleen de slide herhaalt, levert een onvoldoende op.</p>
+    <details class="sub files" open><summary>Bestanden openen</summary><ul><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20discover-it%20%5B1361745149541093548%5D.html_Files/image-5f2b8cd83b3e688d.png" target="_blank">Wat moet je kennen (slide)</a> <span class="ext">PNG</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20discover-it%20%5B1361745149541093548%5D.html_Files/image-ecfe81105cecb211.png" target="_blank">Pitchopdracht</a> <span class="ext">PNG</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20discover-it%20%5B1361745149541093548%5D.html_Files/image-2885c92344596134.png" target="_blank">Voorbeeldvraag ethiek</a> <span class="ext">PNG</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20discover-it%20%5B1361745149541093548%5D.html_Files/image-762090925fc13ed6.png" target="_blank">Voorbeeldvraag flaming + modelantwoord</a> <span class="ext">PNG</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20discover-it%20%5B1361745149541093548%5D.html_Files/image-9b85b96895058a4c.png" target="_blank">Wat ze verwachten</a> <span class="ext">PNG</span></li></ul></details>
+
+
+    <details class="sub" open><summary>Examen (zelfde docent als vorig jaar)</summary><ul>
+      <li>Januari 2026: ±15 meerkeuzevragen + 4 invulvragen (2 langere teksten, bv. een e-mail over een ethisch probleem). Geen woordenteller.</li>
+      <li>Voorbeeldvraag: pas het <b>five-step ethical decision-making process</b> toe op een AI-systeem in een ziekenhuis (50–100 woorden per stap).</li>
+      <li>Voorbeeldvraag: leg uit wat <b>flaming</b> is en hoe het in virtuele teams voorkomt: oorzaak, vergelijking met fysieke teams, oplossing.</li>
+      <li>Vroeger: vakwoorden koppelen aan hun betekenis.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Begrippen</summary><ul>
+      <li>Flaming = verbaal geweld online door gebrek aan lichaamstaal.</li>
+      <li>Pluralistic ignorance = "als iedereen het zegt, zal het wel kloppen".</li>
+      <li>Pitches: investor → sales → elevator (van meest naar minst gedetailleerd).</li>
+      <li>Transparantie en verantwoordelijkheid, uitdagingen van virtuele teams.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Pitch (15%)</summary><ul>
+      <li>Wat veranderde Discover Day aan je kijk op de trajecten, en hoe gebruiken we dat in Professional Skills?</li>
+      <li><b>60–90 seconden</b> (anders mogelijk 0), luid en duidelijk, nette kleren (geen hoodie).</li>
+      <li>Schrijf een structuur en praat daar vrij rond in plaats van alles vanbuiten te leren.</li>
+      <li>Jouw verhaal past goed: je wou front-end developer worden en koos na Discover Day voor Cyber Security &amp; Cloud.</li>
+    </ul></details>
+  </div>
+</details>
+
+<!-- PROGRAMMING PRINCIPLES -->
+<details class="vak" id="pp">
+  <summary><span class="title">Programming Principles</span><span class="tag easy">makkelijk</span>
+    <span class="one">Maak de voorbeeldexamens en ken arrays goed.</span></summary>
+  <div class="body">
+    <p class="key">Theorie (1u, H6–H8) + <b>3 C#-oefeningen in 2 uur</b>, van makkelijk naar moeilijk (4 + 6 + 10 punten). Januari 2026 was volgens studenten makkelijker dan de proefexamens.</p>
+    <details class="sub files" open><summary>Bestanden openen</summary><ul><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20programming-principles%20%5B1361744824860147844%5D.html_Files/examen_2025-6e8620fd97f45778.zip" target="_blank">Oplossingen examen (Koffiereparatie, Filmfan, Pretparkbeheer)</a> <span class="ext">ZIP</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20programming-principles%20%5B1361744824860147844%5D.html_Files/Programming_Principles_Exam_1st_Semester-262d1168bb917a1a.docx" target="_blank">Samenvatting H1–H8 (student)</a> <span class="ext">DOCX</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20programming-principles%20%5B1361744824860147844%5D.html_Files/FireShot_Capture_007_-_Hoofdstuk_8__unlock-7de04e8cb91f1431.pdf" target="_blank">Toetsje hoofdstuk 8</a> <span class="ext">PDF</span></li></ul></details>
+
+
+    <details class="sub" open><summary>Wat moet je kunnen?</summary><ul>
+      <li>if/else, switch (<code>break</code> verplicht na een case met code), while, do-while, for.</li>
+      <li>Methodes met parameters en returnwaarden, Random, input parsen.</li>
+      <li><b>Arrays</b>: zonder arrays geraak je er niet. 2D-arrays alleen voor de theorie.</li>
+      <li>Geen OOP/klassen: dat is voor het 2e semester.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Wat mag je NIET gebruiken?</summary><ul>
+      <li><code>foreach</code>, <code>goto</code>.</li>
+      <li><code>.Max()</code>, <code>.Average()</code>, <code>.Count()</code> op arrays: doorloop zelf met een <code>for</code>. De <code>Math</code>-bibliotheek mag wel.</li>
+      <li>Volledige lijst: <a href="https://apwt.gitbook.io/zie-scherp-scherper/coding-guidelines/boete">boete-afspraken van Zie Scherp Scherper</a>.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Leermateriaal</summary><ul>
+      <li>Voorbeeldexamens op de site van Zie Scherp Scherper (tussen H8 en H9). Maak ze van nieuw naar oud.</li>
+      <li>12 vaardigheidsproeven: "als je die allemaal kan, ben je er sowieso door".</li>
+      <li>Oefentoets theorie op Digitap (±100 vragen) en <a href="https://quizlet.com/be/918626617/zie-scherp-scherper-hoofdstuk-01-tot-en-met-05-flash-cards">Quizlet H1–H5</a>.</li>
+      <li><code>examen_2025.zip</code>: studentenoplossingen (Koffiereparatie, Filmfan, Pretparkbeheer).</li>
+    </ul></details>
+
+    <details class="sub"><summary>Tips</summary><ul>
+      <li>Alleen Visual Studio Community (of VS Code), Copilot uit.</li>
+      <li>Je plakt je code in een tekstveld online.</li>
+      <li>Code die niet compileert kost punten. Een half werkend programma levert nog deelpunten op <span class="q">(?)</span>.</li>
+      <li>Rare score? Ga je examen inkijken: vaak aftrek door verboden constructies.</li>
+    </ul></details>
+  </div>
+</details>
+
+<!-- WEB TECHNOLOGY -->
+<details class="vak" id="wt">
+  <summary><span class="title">Web Technology</span><span class="tag hard">moeilijk</span>
+    <span class="one">Een website namaken in 2 uur. Tijd is je grootste vijand.</span></summary>
+  <div class="body">
+    <p class="key">Je krijgt <code>index.html</code> en vult alleen <code>stijl.css</code> en <code>script.js</code> aan. <b>Tijdgebrek is reden nummer één om te falen.</b> In 2026 was alleen de PDF met alle lessen toegelaten.</p>
+    <details class="sub files" open><summary>Bestanden openen</summary><ul><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20web-technology%20%5B1361744922935300289%5D.html_Files/web_technology_2526_lessen_volledig-af0c0cc1e3bf46e5.pdf" target="_blank">Alle lessen (PDF, dit krijg je op het examen)</a> <span class="ext">PDF</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20web-technology%20%5B1361744922935300289%5D.html_Files/zip-edb2beb6feea7b73.zip" target="_blank">Examen januari 2025 "Nordica" + oplossing</a> <span class="ext">ZIP</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20web-technology%20%5B1361744922935300289%5D.html_Files/2425_wt_voorbeeldexamen_januari_2024-c6c18bb4a8f23e3c.zip" target="_blank">Examen januari 2024</a> <span class="ext">ZIP</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20web-technology%20%5B1361744922935300289%5D.html_Files/2324_wt_voorbeeldexamen_januari_23-c21ccace924bcc3c.zip" target="_blank">Examen januari 2023 (met video)</a> <span class="ext">ZIP</span></li><li><a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20web-technology%20%5B1361744922935300289%5D.html_Files/index-e34c4455efb815fc.html" target="_blank">Toets 2024-25: HTML</a> <span class="ext">HTML</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20web-technology%20%5B1361744922935300289%5D.html_Files/stijl-b22cb35ea0d1ef58.css" target="_blank">CSS</a> <span class="ext">CSS</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20web-technology%20%5B1361744922935300289%5D.html_Files/1000px-9432c55161de6cbd.png" target="_blank">voorbeeld 1000px</a> <span class="ext">PNG</span> · <a class="file" href="AP%20TI%20EAICT%20Reloaded%20-%20J1%20-%20web-technology%20%5B1361744922935300289%5D.html_Files/mobiel-59158d4112941ada.png" target="_blank">voorbeeld mobiel</a> <span class="ext">PNG</span></li></ul></details>
+
+
+    <details class="sub" open><summary>Wat wordt er gevraagd?</summary><ul>
+      <li>Header en navigatie met flexbox, hamburgermenu met JS.</li>
+      <li>Layout met CSS grid, mobile first met media queries (breekpunten bv. 800, 1000, 1200px).</li>
+      <li>Figuren met <code>@keyframes</code>-animatie, <code>clip-path</code> (eenvoudige vormen), gradients.</li>
+      <li>Kleine JS: class toggelen met <code>setInterval</code>, klikteller, banner sluiten met transitie.</li>
+      <li>Slideshow: grid van 300% breed + <code>overflow: hidden</code> + animatie met <code>translateX</code>.</li>
+    </ul></details>
+
+    <details class="sub"><summary>Oude examens</summary><ul>
+      <li><code>zip.zip</code>: januari 2025 (webshop "Nordica", Zalando-stijl) + studentenoplossing.</li>
+      <li><code>2425_wt_voorbeeldexamen_januari_2024.zip</code>: 2024 (slideshow, klikteller).</li>
+      <li><code>2324_wt_voorbeeldexamen_januari_23.zip</code>: 2023 (met video en screenshots).</li>
+    </ul></details>
+
+    <details class="sub"><summary>Tips</summary><ul>
+      <li><b>Eerst alle CSS, JS als laatste.</b> Iemand slaagde zonder één lijn JS.</li>
+      <li>Gebruik de techniek die gevraagd wordt (grid waar grid staat), anders verlies je punten.</li>
+      <li>Upload alleen <code>stijl.css</code> en <code>script.js</code>, niet hernoemen. Er wordt verbeterd in Chrome.</li>
+      <li>Zet AI uit in VS Code. Gewone suggesties (IntelliSense) mogen.</li>
+      <li>Oefen grid en flexbox tot het vlot gaat, en maak alle voorbeeldexamens met de klok erbij.</li>
+    </ul></details>
+  </div>
+</details>
+
+<footer>
+  Uitgebreide versie met alle details en bronnen: je Claude Doc "Examenoverzicht AP TI – januari 2027".
+  Zet deze pagina in dezelfde map als de Discord-exports, anders werken de links naar de bestanden niet.
+</footer>
+
+</div>
+<script>
+  function toggleAll(open){
+    document.querySelectorAll('details').forEach(d => d.open = open);
+  }
+  // bij klikken op een link in de tabel: vak openen
+  document.querySelectorAll('table a').forEach(a => a.addEventListener('click', () => {
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.open = true;
+  }));
+</script>
+</body>
+</html>
