@@ -1,0 +1,41 @@
+#!/bin/bash
+
+#
+Schrijf een script dat het volgende doet:
+
+- bij het opstarten twee parameters meekrijgt
+- indien de eerste parameter 'aanmaken' is het volgende doet:
+
+    - Met een for lus tien keer een zin vraagt aan de gebruiker
+    - Deze zinnen telkens toevoegt aan het bestand zoektekst.txt
+    - Dit bestand zoektekst.txt mag vervolgens énkel nog leesrechten hebben bij de eigenaar.
+    - Vervolgens moet het script de directory 'zoekdir' aanmaken
+    - En het bestand zoektekst.txt verplaatsen naar deze directory
+
+- indien de eerste parameter 'zoeken' is, het volgende doet:
+
+  - de tweede parameter gebruikt en dit woord gaat zoeken in het bestand 'zoektekst.txt'
+  - en elke zin waar het woord gevonden wordt gaat toevoegen aan een nieuw bestand 'gevonden.txt'
+
+- indien de eerste parameter 'herstart' is het volgende doet:
+
+  - de bestanden 'zoektekst.txt' en gevonden.txt terug wist
+  - de directory 'zoekdir' terug gaat verwijderen
+
+
+Als naam voor dit script gebruik je "woordzoekerscript.sh".
+
+Je maakt ook een alias "woordzoeker" zodat je dit script als 'nieuw commando' kan gebruiken in bash.
+
+Als voorbeeld moet dit commando dan zo te gebruiken zijn:
+
+  $> woordzoeker aanmaken
+  $> woordzoeker zoek pannekoek
+  $> woordzoeker herstart
+
+Voeg in commentaarlijnen toe in je script hoe je deze alias hebt aangemaakt.
+
+De naam van je script moet overeenkomen met de opgave: woordzoekerscript.sh
+
+Let op: bij het posten zal ENKEL .sh als bestandstype aanvaard worden !!!
+

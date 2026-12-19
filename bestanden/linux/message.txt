@@ -1,0 +1,112 @@
+
+Ga naar hoofdinhoud
+Toets
+
+    Mijn startpagina
+
+Algemeen
+Vaardigheidstoets examen - Linux - 16/1/2026 - 11u tot 13u
+
+    25-26 Linux - (AP-230606)
+    Vaardigheidstoets examen - Linux - 16/1/2026 - 11u tot 13u
+    Opdracht 3: back-up met versierotatie en remote synchronisatie (SSH)
+
+Opdracht 3: back-up met versierotatie en remote synchronisatie (SSH)
+Voltooingsvoorwaarden
+Geopend: vrijdag, 16 januari 2026, 11:00
+Sluit op: vrijdag, 16 januari 2026, 13:00
+
+Context
+
+Als systeembeheerder ben je verantwoordelijk voor het veiligstellen van gegevens. Dit gebeurt vaak via geautomatiseerde back-ups waarbij meerdere versies worden bijgehouden zodat oudere gegevens kunnen worden teruggezet.
+
+In deze opdracht schrijf je een bash-script dat een back-up uitvoert met lokale versierotatie. Daarnaast kopieert het script telkens ook de meest recente back-up naar een remote map via SSH onder de gebruiker backupsvc.
+
+Voorbereiding (manueel, buiten het script)
+
+In deze opdracht werk je met een gesimuleerde remote context op dezelfde machine, waarbij via SSH verbinding wordt gemaakt met localhost.
+
+Alle handelingen in dit onderdeel voer je manueel uit vóór je aan het script begint. Noteer elke manuele stap die je uitvoerde als commentaar bovenaan je script.
+
+SSH-service
+
+Voor het uitvoeren van de opdracht moet de SSH-service actief zijn op je Trisquel-virtual machine. Controleer als actieve gebruiker of de SSH-service actief is:
+
+    sudo systemctl status ssh
+
+Indien de SSH-service niet geïnstalleerd of niet actief is, installeer en start deze als volgt:
+
+    sudo apt update
+    sudo apt install openssh-server
+    sudo systemctl enable ssh
+    sudo systemctl start ssh
+
+Server-side configuratie (remote context)
+
+De volgende stappen beschouw je als eenmalige server-side configuratie.
+
+    Maak de gebruiker backupsvc aan met een home directory.
+    Configureer de SSH-omgeving van de gebruiker backupsvc als volgt:
+        Maak in de home directory van backupsvc een directory .ssh aan. Zorg ervoor dat enkel de eigenaar lees-, schrijf- en uitvoerrechten heeft op deze directory.
+        Maak in de directory .ssh het bestand authorized_keys aan. Zorg ervoor dat enkel de eigenaar lees- en schrijfrechten heeft op dit bestand.
+        Stel zowel voor de directory .ssh als voor het bestand authorized_keys de eigenaar en groep in op backupsvc.
+
+Client-side configuratie (actieve gebruiker)
+
+    Zorg ervoor dat de actieve gebruiker beschikt over een correct geconfigureerd SSH keypair.
+    Zorg ervoor dat de public key van de actieve gebruiker toegang krijgt tot backupsvc in de remote context.
+
+Het resultaat moet zijn dat een SSH-verbinding naar backupsvc@localhost mogelijk is zonder wachtwoordprompt.
+
+Voorbereiding van directories
+
+Voor je aan het script begint, maak je manueel de volgende directories en bestanden aan:
+
+    In de home directory van de actieve gebruiker maak je de directories src en localbackups aan.
+    In de directory src maak je de bestanden file1.txt en file2.txt aan en maak je de directory subdir aan.
+    Via SSH maak je in de home directory van de gebruiker backupsvc de directory backups aan.
+
+Opdracht
+
+In dit deel schrijf je een bash-script dat een back-up uitvoert met lokale versierotatie en daarna een remote kopie maakt van de meest recente back-up via SSH onder de gebruiker backupsvc.
+
+Voor deze opdracht mag je ervan uitgaan dat alle vereiste directories en bestanden correct zijn aangemaakt en dat de SSH-configuratie correct is uitgevoerd. Je hoeft geen uitgebreide foutafhandeling of uitzonderingscontroles te voorzien. Eventuele controles die nodig zijn om de versierotatie en het kopiëren correct te laten verlopen, mag je wel gebruiken.
+
+Dit script is bedoeld om periodiek te worden uitgevoerd, bijvoorbeeld dagelijks. Bij elke uitvoering worden bestaande lokale back-upversies opgeschoven: de huidige daily1 wordt daily2, daily2 wordt daily3, enz. Wanneer het maximum aantal lokale versies is bereikt, wordt de oudste versie verwijderd. Daarna wordt telkens een nieuwe daily1 aangemaakt met de meest recente inhoud van de bronmap.
+
+De remote directory bevat steeds slechts één back-up, namelijk de meest recente versie (daily1).
+
+Illustratief voorbeeld (geen extra opdracht)
+
+Afbeelding met tekst, schermopname, Lettertype, handschrift Door AI gegenereerde inhoud is mogelijk onjuist.
+
+Schrijf een bash-script met de naam opdracht3.sh dat onderstaande stappen uitvoert:
+
+    Werkt met de volgende vaste variabelen:
+        de bronmap is de directory src in de home directory van de actieve gebruiker
+        de lokale doelmap is de directory localbackups in de home directory van de actieve gebruiker
+        het label is daily
+        het maximum aantal lokale versies is 3
+    Bij elke uitvoering lokale versierotatie uitvoert in localbackups op basis van het label en het maximum aantal versies. Daarbij worden bestaande back-upversies lokaal verschoven zodat maximaal drie versies bewaard blijven.
+    Na de versierotatie een nieuwe back-up maakt door de inhoud van src te kopiëren naar de map localbackups/daily1 met rsync.
+    Na de lokale back-up een remote kopie maakt van de meest recente lokale back-up door localbackups/daily1 via rsync over SSH te synchroniseren naar backups/daily1 onder de gebruiker backupsvc.
+    Controleer na de back-up of alle items op het hoogste niveau van de bronmap src (bestanden en directories) ook aanwezig zijn in de meest recente lokale back-upmap localbackups/daily1. Voor deze controle gebruik je ls en grep. Je hoeft hierbij geen recursieve controle uit te voeren.
+    Op basis van deze controle een resultaat bijhoudt in een variabele:
+        BACKUP OK als alle items aanwezig zijn
+        BACKUP ONVOLLEDIG als één of meerdere items ontbreken
+
+ 
+
+Status ingestuurde opdracht
+Pogingnummer 	Dit is poging 1 (1 pogingen zijn toegestaan).
+Status ingestuurde opdracht 	Concept (nog niet ingestuurd)
+Beoordelingsstatus 	Niet beoordeeld
+Resterende tijd 	3 minuten 27 seconden overgebleven
+Laatst gewijzigd 	vrijdag, 16 januari 2026, 12:56
+Ingestuurde bestanden 	
+	
+opdracht3.sh opdracht3.sh
+16 januari 2026, 12:56
+Opmerkingen bij ingestuurde opdrachten 	
+Notities (0)
+Ga naar...
